@@ -116,4 +116,76 @@ class EmotionAnalyzer {
 
         return parts.joined(separator: "。") + "。"
     }
+
+    // MARK: - Daily analysis
+
+    func analyzeDaily(entry: MoodEntry) -> DailyInsight {
+        let recent = PersistenceController.shared.fetchAllEntries()
+        let patterns = PatternDetector.shared.analyzePatterns(entries: recent)
+        let risk = RiskAssessor.shared.assess(entry: entry, recentEntries: recent, patterns: patterns)
+        return ResponseGenerator.shared.generateDailyInsight(
+            entry: entry, recentEntries: recent, patterns: patterns, risk: risk
+        )
+    }
+
+    // MARK: - Enhanced weekly analysis
+
+    func analyzeWeekEnhanced(_ entries: [MoodEntry], lastWeekEntries: [MoodEntry]) -> EnhancedWeeklyInsight {
+        let summary = analyzeWeek(entries)
+        let patterns = PatternDetector.shared.analyzePatterns(entries: entries)
+        let lastEntry = entries.last ?? MoodEntry()
+        let risk = RiskAssessor.shared.assess(entry: lastEntry, recentEntries: entries, patterns: patterns)
+
+        var comparison: String? = nil
+        if !lastWeekEntries.isEmpty {
+            let thisAvg = summary.averageIntensity
+            let lastAvg = Double(lastWeekEntries.reduce(0) { $0 + $1.intensity }) / Double(lastWeekEntries.count)
+            let diff = thisAvg - lastAvg
+            if abs(diff) > 1.0 {
+                comparison = diff > 0
+                    ? "相比上周，本周情绪均值提升了\(String(format: "%.1f", abs(diff)))分，你在慢慢变好。"
+                    : "相比上周，本周情绪均值下降了\(String(format: "%.1f", abs(diff)))分。这可能是一个需要留意的信号。"
+            }
+        }
+
+        let tips = generateWeeklyTips(patterns: patterns, summary: summary)
+
+        let protoInsight = EnhancedWeeklyInsight(
+            summary: summary, patterns: patterns, risk: risk,
+            narrativeText: "", personalizedTips: tips, comparisonToLastWeek: comparison
+        )
+        let narrative = ResponseGenerator.shared.generateWeeklyNarrative(from: protoInsight)
+
+        return EnhancedWeeklyInsight(
+            summary: summary, patterns: patterns, risk: risk,
+            narrativeText: narrative, personalizedTips: tips, comparisonToLastWeek: comparison
+        )
+    }
+
+    private func generateWeeklyTips(patterns: PatternAnalysis, summary: EmotionSummary) -> [String] {
+        var tips: [String] = []
+
+        if summary.averageIntensity <= 4 {
+            tips.append("下周试试每天留10分钟给自己，什么也不做，什么也不想")
+        }
+
+        for p in patterns.patterns.prefix(2) {
+            switch p {
+            case .consecutiveLow(let days) where days >= 3:
+                tips.append("连续低落时，试着打破常规：换一条路回家、换一个地方吃午饭，新鲜感能松动情绪惯性")
+            case .volatility:
+                tips.append("情绪波动大的时候，规律的作息是最好的稳定器。试着固定起床和睡觉时间")
+            case .triggerRecurrence(let trigger, _):
+                tips.append("关于'\(trigger)'，也许这周可以和当事人有一次坦诚的沟通，或者给自己一个明确的界限")
+            case .eveningDip:
+                tips.append("晚间容易低落的话，睡前1小时放下手机，试试听一些舒缓的自然声音")
+            default: break
+            }
+        }
+
+        if tips.isEmpty {
+            tips.append("保持现在的节奏就好。记录本身就是一种疗愈，你在做的已经很有价值")
+        }
+        return tips
+    }
 }

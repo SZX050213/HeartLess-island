@@ -2,31 +2,26 @@ import SwiftUI
 
 struct WeeklyReportView: View {
     @Environment(\.managedObjectContext) private var viewContext
-    @State private var summary: EmotionSummary?
-    @State private var insight: String = ""
+    @State private var enhancedInsight: EnhancedWeeklyInsight?
     @State private var selectedWeekStart: Date = Self.weekStart()
+
+    private var summary: EmotionSummary? { enhancedInsight?.summary }
 
     var body: some View {
         NavigationView {
             ScrollView {
                 VStack(spacing: 20) {
-                    // Week selector
                     weekSelector
 
                     if let summary = summary, !summary.isEmpty {
-                        // Overview card
                         overviewCard(summary)
-
-                        // Trend
                         trendCard(summary)
-
-                        // Tags analysis
                         tagsCard(summary)
 
-                        // Insight text
-                        insightCard
+                        if let enhanced = enhancedInsight {
+                            enhancedInsightCard(enhanced)
+                        }
 
-                        // Highs & Lows
                         highlightsCard(summary)
                     } else {
                         emptyState
@@ -192,27 +187,57 @@ struct WeeklyReportView: View {
         .shadow(color: .black.opacity(0.04), radius: 8, y: 2)
     }
 
-    private var insightCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Label("本周洞察", systemImage: "lightbulb.fill")
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundColor(Color(hex: "2D224A"))
+    private func enhancedInsightCard(_ insight: EnhancedWeeklyInsight) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            // Risk level badge
+            HStack {
+                Label("本周洞察", systemImage: "lightbulb.fill")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundColor(Color(hex: "2D224A"))
+                Spacer()
+                Text(insight.risk.level.displayName)
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundColor(Color(hex: insight.risk.level.colorHex))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(Color(hex: insight.risk.level.colorHex).opacity(0.1))
+                    .clipShape(Capsule())
+            }
 
-            Text(insight)
-                .font(.system(size: 14)).lineSpacing(6)
+            // Narrative text
+            Text(insight.narrativeText)
+                .font(.system(size: 14)).lineSpacing(7)
                 .foregroundColor(Color(hex: "555577"))
+
+            // Personalized tips
+            if !insight.personalizedTips.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    Label("每周建议", systemImage: "sparkles")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundColor(Color(hex: "7B6CD5"))
+                    ForEach(insight.personalizedTips, id: \.self) { tip in
+                        HStack(alignment: .top, spacing: 8) {
+                            Circle()
+                                .fill(Color(hex: "7B6CD5"))
+                                .frame(width: 5, height: 5)
+                                .padding(.top, 6)
+                            Text(tip)
+                                .font(.system(size: 13)).lineSpacing(5)
+                                .foregroundColor(Color(hex: "666677"))
+                        }
+                    }
+                }
+            }
         }
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: 16)
-                .fill(
-                    LinearGradient(
-                        colors: [Color(hex: "FFFDF5"), Color(hex: "FFF8E8")],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
+                .fill(LinearGradient(
+                    colors: [Color(hex: "FFFDF5"), Color(hex: "FFF8E8")],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                ))
         )
         .shadow(color: .black.opacity(0.04), radius: 8, y: 2)
     }
@@ -329,9 +354,15 @@ struct WeeklyReportView: View {
     private func loadData() {
         let end = Calendar.current.date(byAdding: .day, value: 7, to: selectedWeekStart) ?? selectedWeekStart
         let entries = PersistenceController.shared.fetchEntries(from: selectedWeekStart, to: end)
-        summary = EmotionAnalyzer.shared.analyzeWeek(entries)
-        if let s = summary {
-            insight = EmotionAnalyzer.shared.generateWeeklyInsight(from: s)
+
+        let lastWeekStart = Calendar.current.date(byAdding: .day, value: -7, to: selectedWeekStart) ?? selectedWeekStart
+        let lastWeekEnd = Calendar.current.date(byAdding: .day, value: 7, to: lastWeekStart) ?? lastWeekStart
+        let lastWeekEntries = PersistenceController.shared.fetchEntries(from: lastWeekStart, to: lastWeekEnd)
+
+        if entries.isEmpty {
+            enhancedInsight = nil
+        } else {
+            enhancedInsight = EmotionAnalyzer.shared.analyzeWeekEnhanced(entries, lastWeekEntries: lastWeekEntries)
         }
     }
 

@@ -12,6 +12,7 @@ struct CheckInView: View {
     @State private var comfortResults: [ComfortResult] = []
     @State private var isEmergency = false
     @State private var currentEntryId: UUID?
+    @State private var dailyInsight: DailyInsight?
 
     private let emotionTags = ["平静", "愉悦", "满足", "焦虑", "低落", "烦躁", "疲惫", "委屈"]
 
@@ -76,6 +77,7 @@ struct CheckInView: View {
                     tags: Array(selectedTags),
                     triggerEvent: triggerEvent,
                     entryId: currentEntryId,
+                    dailyInsight: dailyInsight,
                     isPresented: $showComfort,
                     parentDismiss: { isPresented = false }
                 )
@@ -361,6 +363,7 @@ struct CheckInView: View {
             )
         }
 
+        dailyInsight = EmotionAnalyzer.shared.analyzeDaily(entry: entry)
         showComfort = true
     }
 

@@ -7,6 +7,7 @@ struct ComfortView: View {
     let tags: [String]
     let triggerEvent: String?
     let entryId: UUID?
+    let dailyInsight: DailyInsight?
     @Binding var isPresented: Bool
     var parentDismiss: () -> Void
 
@@ -38,9 +39,12 @@ struct ComfortView: View {
                         Spacer()
                     } else {
                         TabView(selection: $selectedTab) {
+                            if let insight = dailyInsight {
+                                dailyInsightPage(insight).tag(0)
+                            }
                             ForEach(Array(comfortResults.enumerated()), id: \.element.id) { index, result in
                                 comfortPage(for: result, index: index)
-                                    .tag(index)
+                                    .tag(dailyInsight != nil ? index + 1 : index)
                             }
                         }
                         .tabViewStyle(.page(indexDisplayMode: .never))
@@ -120,6 +124,108 @@ struct ComfortView: View {
         .padding(.top, 20)
         .padding(.bottom, 16)
         .opacity(textOpacity)
+    }
+
+    @ViewBuilder
+    private func dailyInsightPage(_ insight: DailyInsight) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                Spacer().frame(height: 20)
+
+                // Risk badge
+                HStack(spacing: 8) {
+                    Image(systemName: riskIcon(insight.riskLevel))
+                        .foregroundColor(Color(hex: insight.riskLevel.colorHex))
+                    Text(insight.riskLevel.displayName)
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundColor(Color(hex: insight.riskLevel.colorHex))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 4)
+                        .background(Color(hex: insight.riskLevel.colorHex).opacity(0.1))
+                        .clipShape(Capsule())
+                    Spacer()
+                    Text("今日洞察")
+                        .font(.system(size: 12))
+                        .foregroundColor(Color(hex: "9999AA"))
+                }
+
+                // Main response
+                Text(insight.immediateResponse)
+                    .font(.system(size: 16)).lineSpacing(8)
+                    .foregroundColor(Color(hex: "2D224A"))
+
+                // Suggestion card
+                VStack(alignment: .leading, spacing: 8) {
+                    Label("个性化建议", systemImage: "lightbulb.fill")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundColor(Color(hex: "7B6CD5"))
+                    Text(insight.personalizedSuggestion)
+                        .font(.system(size: 14)).lineSpacing(6)
+                        .foregroundColor(Color(hex: "555577"))
+                }
+                .padding(16)
+                .background(
+                    RoundedRectangle(cornerRadius: 14)
+                        .fill(Color(hex: "7B6CD5").opacity(0.06))
+                )
+
+                // Contextual note
+                if let note = insight.contextualNote {
+                    HStack(alignment: .top, spacing: 8) {
+                        Image(systemName: "info.circle.fill")
+                            .font(.system(size: 13))
+                            .foregroundColor(Color(hex: "FFB84D"))
+                        Text(note)
+                            .font(.system(size: 13)).lineSpacing(5)
+                            .foregroundColor(Color(hex: "888899"))
+                    }
+                    .padding(14)
+                    .background(
+                        RoundedRectangle(cornerRadius: 12)
+                            .fill(Color(hex: "FFB84D").opacity(0.08))
+                    )
+                }
+
+                // Detected pattern hint
+                if let pattern = insight.detectedPattern {
+                    HStack(spacing: 6) {
+                        Image(systemName: "waveform.path.ecg")
+                            .font(.system(size: 11))
+                            .foregroundColor(Color(hex: "BBBBCC"))
+                        Text(patternLabel(pattern))
+                            .font(.system(size: 11))
+                            .foregroundColor(Color(hex: "BBBBCC"))
+                    }
+                }
+
+                Spacer()
+            }
+            .padding(.horizontal, 24)
+            .opacity(textOpacity)
+        }
+    }
+
+    private func riskIcon(_ level: RiskLevel) -> String {
+        switch level {
+        case .normal:    return "checkmark.shield.fill"
+        case .attention: return "exclamationmark.shield.fill"
+        case .caution:   return "exclamationmark.triangle.fill"
+        case .crisis:    return "heart.text.square.fill"
+        }
+    }
+
+    private func patternLabel(_ pattern: DetectedPattern) -> String {
+        switch pattern {
+        case .consecutiveLow(let days):    return "已连续\(days)天低情绪"
+        case .consecutiveHigh(let days):   return "连续\(days)天愉悦"
+        case .volatility:                  return "情绪波动较大"
+        case .rapidDecline:                return "情绪快速下滑"
+        case .rapidImprovement:            return "情绪快速回升"
+        case .triggerRecurrence(let t, _): return "'\(t)'反复出现"
+        case .weekendEffect:               return "工作日/周末差异"
+        case .eveningDip:                  return "晚间情绪偏低"
+        case .recovery:                    return "从低点恢复中"
+        }
     }
 
     @ViewBuilder
@@ -358,8 +464,9 @@ struct ComfortView: View {
     }
 
     private var pageIndicator: some View {
-        HStack(spacing: 8) {
-            ForEach(0..<comfortResults.count, id: \.self) { i in
+        let total = comfortResults.count + (dailyInsight != nil ? 1 : 0)
+        return HStack(spacing: 8) {
+            ForEach(0..<total, id: \.self) { i in
                 Capsule()
                     .fill(i == selectedTab ? Color(hex: "7B6CD5") : Color(hex: "DDDDEE"))
                     .frame(width: i == selectedTab ? 20 : 6, height: 6)
@@ -393,7 +500,8 @@ struct ComfortView: View {
                 if let id = entryId {
                     PersistenceController.shared.updateFeedback(entryId: id, feedback: "没用")
                 }
-                if selectedTab < comfortResults.count - 1 {
+                let total = comfortResults.count + (dailyInsight != nil ? 1 : 0)
+                if selectedTab < total - 1 {
                     withAnimation { selectedTab += 1 }
                 }
             }) {

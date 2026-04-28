@@ -79,26 +79,67 @@ struct HomeView: View {
         animation: .default
     ) private var todayEntries: FetchedResults<MoodEntry>
 
+    @State private var riskBanner: DailyInsight?
+
     var body: some View {
         NavigationView {
             ScrollView {
                 VStack(spacing: 24) {
-                    // Header
                     headerSection
 
-                    // Today status
+                    if let banner = riskBanner, banner.riskLevel >= .caution {
+                        riskAwarenessBanner(banner)
+                    }
+
                     todayStatusSection
 
-                    // Emergency SOS button
                     emergencyButton
 
-                    // Recent comfort
                     recentComfortSection
                 }
                 .padding()
             }
             .background(Color(hex: "F8F7FC").ignoresSafeArea())
             .navigationBarHidden(true)
+        }
+        .onAppear { refreshRiskBanner() }
+    }
+
+    private func refreshRiskBanner() {
+        let allEntries = PersistenceController.shared.fetchAllEntries()
+        if let latest = allEntries.first {
+            riskBanner = EmotionAnalyzer.shared.analyzeDaily(entry: latest)
+        }
+    }
+
+    private func riskAwarenessBanner(_ insight: DailyInsight) -> some View {
+        Button(action: { showEmergency = true }) {
+            HStack(spacing: 12) {
+                Image(systemName: "exclamationmark.shield.fill")
+                    .font(.system(size: 22))
+                    .foregroundColor(Color(hex: insight.riskLevel.colorHex))
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("我们注意到你最近有些不容易")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundColor(Color(hex: "2D224A"))
+                    Text("点击打开情绪急救箱，或继续往下看最近的安抚内容")
+                        .font(.system(size: 12))
+                        .foregroundColor(Color(hex: "888899"))
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundColor(Color(hex: "BBBBCC"))
+            }
+            .padding(16)
+            .background(
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(Color(hex: insight.riskLevel.colorHex).opacity(0.08))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(Color(hex: insight.riskLevel.colorHex).opacity(0.2), lineWidth: 1)
+                    )
+            )
         }
     }
 
