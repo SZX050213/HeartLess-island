@@ -317,6 +317,9 @@ struct CheckInView: View {
             selectedTags.remove(tag)
         } else if selectedTags.count < 3 {
             selectedTags.insert(tag)
+        } else {
+            let generator = UIImpactFeedbackGenerator(style: .light)
+            generator.impactOccurred()
         }
     }
 
@@ -347,6 +350,14 @@ struct CheckInView: View {
                 intensity: Int16(intensity),
                 triggerEvent: triggerEvent.isEmpty ? nil : triggerEvent,
                 context: PersistenceController.shared
+            )
+        }
+
+        if let first = comfortResults.first {
+            PersistenceController.shared.updateComfort(
+                entryId: entry.id,
+                comfortType: first.type.rawValue,
+                comfortContent: first.title
             )
         }
 

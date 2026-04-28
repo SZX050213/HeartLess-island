@@ -212,7 +212,7 @@ struct EmergencyView: View {
                     .foregroundColor(Color(hex: "2D224A"))
             }
 
-            Text("400-161-9995")
+            Text(ComfortEngine.nationalHotline)
                 .font(.system(size: 28, weight: .bold, design: .rounded))
                 .foregroundColor(Color(hex: "FF6B6B"))
 

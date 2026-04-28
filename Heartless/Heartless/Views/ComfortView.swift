@@ -410,11 +410,8 @@ struct ComfortView: View {
         guard let pattern = result.breathingPattern else { return }
         breathingActive = true
 
-        let phases = pattern.components(separatedBy: "-")
-        guard phases.count == 4 else { return }
-
-        let times = phases.compactMap { Int($0) }
-        guard times.count == 4 else { return }
+        let times = pattern.components(separatedBy: "-").compactMap { Int($0) }
+        guard times.count >= 3 else { return }
 
         var cycleIndex = 0
         let totalCycles = result.breathingCycles
@@ -426,25 +423,30 @@ struct ComfortView: View {
             }
 
             let inhale = times[0]
-            let hold1 = times[1]
+            let hold = times[1]
             let exhale = times[2]
-            let hold2 = times[3]
+            let postHold = times.count >= 4 ? times[3] : nil
 
             breathingPhase = "吸气"
             breathingSeconds = inhale
             countdown(from: inhale) {
                 guard breathingActive else { return }
                 breathingPhase = "屏息"
-                breathingSeconds = hold1
-                countdown(from: hold1) {
+                breathingSeconds = hold
+                countdown(from: hold) {
                     guard breathingActive else { return }
                     breathingPhase = "呼气"
                     breathingSeconds = exhale
                     countdown(from: exhale) {
                         guard breathingActive else { return }
-                        breathingPhase = "屏息"
-                        breathingSeconds = hold2
-                        countdown(from: hold2) {
+                        if let ph = postHold {
+                            breathingPhase = "屏息"
+                            breathingSeconds = ph
+                            countdown(from: ph) {
+                                cycleIndex += 1
+                                runCycle()
+                            }
+                        } else {
                             cycleIndex += 1
                             runCycle()
                         }

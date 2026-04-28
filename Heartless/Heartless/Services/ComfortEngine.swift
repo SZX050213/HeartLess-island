@@ -24,6 +24,7 @@ struct ComfortResult: Identifiable {
 
 class ComfortEngine {
     static let shared = ComfortEngine()
+    static let nationalHotline = "400-161-9995"
 
     private init() {}
 

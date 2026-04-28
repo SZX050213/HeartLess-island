@@ -93,6 +93,21 @@ class PersistenceController {
         }
     }
 
+    func updateComfort(entryId: UUID, comfortType: String, comfortContent: String) {
+        let request: NSFetchRequest<MoodEntry> = MoodEntry.fetchRequest()
+        request.predicate = NSPredicate(format: "id == %@", entryId as CVarArg)
+        do {
+            if let entry = try container.viewContext.fetch(request).first {
+                entry.comfortType = comfortType
+                entry.comfortContent = comfortContent
+                entry.updatedAt = Date()
+                save()
+            }
+        } catch {
+            NSLog("[Heartless] Update comfort failed: \(error.localizedDescription)")
+        }
+    }
+
     func updateFeedback(entryId: UUID, feedback: String) {
         let request: NSFetchRequest<MoodEntry> = MoodEntry.fetchRequest()
         request.predicate = NSPredicate(format: "id == %@", entryId as CVarArg)
