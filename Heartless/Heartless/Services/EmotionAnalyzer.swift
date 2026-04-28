@@ -99,8 +99,9 @@ class EmotionAnalyzer {
         default: break
         }
 
-        if let dominant = summary.dominantTags.first {
-            parts.append("最常出现的情绪是「\(dominant.tag)」")
+        let tagNames = summary.dominantTags.map { "「\($0.tag)」" }
+        if !tagNames.isEmpty {
+            parts.append("最常出现的情绪是\(tagNames.joined(separator: "、"))")
         }
 
         switch summary.trend {
