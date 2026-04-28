@@ -6,6 +6,7 @@ struct ComfortView: View {
     let intensity: Int16
     let tags: [String]
     let triggerEvent: String?
+    let entryId: UUID?
     @Binding var isPresented: Bool
     var parentDismiss: () -> Void
 
@@ -362,7 +363,9 @@ struct ComfortView: View {
     private var feedbackSection: some View {
         HStack(spacing: 20) {
             Button(action: {
-                // Positive feedback
+                if let id = entryId {
+                    PersistenceController.shared.updateFeedback(entryId: id, feedback: "有用")
+                }
                 parentDismiss()
             }) {
                 HStack(spacing: 6) {
@@ -378,7 +381,9 @@ struct ComfortView: View {
             }
 
             Button(action: {
-                // Negative feedback - skip to next
+                if let id = entryId {
+                    PersistenceController.shared.updateFeedback(entryId: id, feedback: "没用")
+                }
                 if selectedTab < comfortResults.count - 1 {
                     withAnimation { selectedTab += 1 }
                 }
