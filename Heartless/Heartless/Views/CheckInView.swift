@@ -353,9 +353,9 @@ struct CheckInView: View {
             )
         }
 
-        if let first = comfortResults.first {
+        if let first = comfortResults.first, let entryId = entry.id {
             PersistenceController.shared.updateComfort(
-                entryId: entry.id,
+                entryId: entryId,
                 comfortType: first.type.rawValue,
                 comfortContent: first.title
             )
