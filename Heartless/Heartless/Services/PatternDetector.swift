@@ -9,7 +9,7 @@ class PatternDetector {
         guard sorted.count >= 2 else {
             return PatternAnalysis(
                 patterns: [],
-                dominantEmotion: primaryTag(from: sorted.first),
+                dominantEmotion: primaryTag(from: sorted.first) ?? "--",
                 emotionalVolatility: 0,
                 streakDescription: nil,
                 primaryRiskFactor: nil
