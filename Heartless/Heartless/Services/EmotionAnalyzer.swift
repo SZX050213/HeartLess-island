@@ -133,7 +133,14 @@ class EmotionAnalyzer {
     func analyzeWeekEnhanced(_ entries: [MoodEntry], lastWeekEntries: [MoodEntry]) -> EnhancedWeeklyInsight {
         let summary = analyzeWeek(entries)
         let patterns = PatternDetector.shared.analyzePatterns(entries: entries)
-        let lastEntry = entries.last ?? MoodEntry()
+        guard let lastEntry = entries.last else {
+            return EnhancedWeeklyInsight(
+                summary: summary, patterns: patterns,
+                risk: RiskAssessment(level: .normal, score: 0, contributingFactors: [],
+                                     recommendedAction: "", shouldNotifyEmergency: false),
+                narrativeText: "", personalizedTips: [], comparisonToLastWeek: nil
+            )
+        }
         let risk = RiskAssessor.shared.assess(entry: lastEntry, recentEntries: entries, patterns: patterns)
 
         var comparison: String? = nil
