@@ -408,7 +408,7 @@ class ResponseGenerator {
         recentKeys = recentKeys.filter { $0.value > cutoff }
         if recentKeys.count > 300 {
             let sorted = recentKeys.sorted { $0.value < $1.value }
-            recentKeys = Dictionary(uniqueKeysWithValues: sorted.prefix(200))
+            recentKeys = Dictionary(uniqueKeysWithValues: sorted.prefix(200).map { ($0.key, $0.value) })
         }
     }
 
