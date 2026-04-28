@@ -1,7 +1,6 @@
 # Xcode - Build artifacts
-*.xcworkspace/xcuserdata
+xcuserdata/
 *.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
-*.xcuserdata
 DerivedData/
 build/
 *.mode1v3
