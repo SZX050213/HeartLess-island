@@ -22,6 +22,12 @@ struct CheckInView: View {
         Color(hex: "4CAF50")
     ]
 
+    private func safeIntensityColor() -> Color {
+        let index = Int(intensity) - 1
+        guard index >= 0, index < intensityColors.count else { return .gray }
+        return intensityColors[index]
+    }
+
     var body: some View {
         NavigationView {
             ZStack {
@@ -115,7 +121,7 @@ struct CheckInView: View {
                 Circle()
                     .trim(from: 0, to: intensity / 10.0)
                     .stroke(
-                        intensityColors[Int(intensity) - 1],
+                        safeIntensityColor(),
                         style: StrokeStyle(lineWidth: 12, lineCap: .round)
                     )
                     .frame(width: 180, height: 180)
@@ -125,7 +131,7 @@ struct CheckInView: View {
                 VStack(spacing: 4) {
                     Text("\(Int(intensity))")
                         .font(.system(size: 56, weight: .bold, design: .rounded))
-                        .foregroundColor(intensityColors[Int(intensity) - 1])
+                        .foregroundColor(safeIntensityColor())
                     Text("分")
                         .font(.system(size: 14))
                         .foregroundColor(Color(hex: "9999AA"))
@@ -136,7 +142,7 @@ struct CheckInView: View {
             // Slider
             VStack(spacing: 8) {
                 Slider(value: $intensity, in: 1...10, step: 1)
-                    .accentColor(intensityColors[Int(intensity) - 1])
+                    .accentColor(safeIntensityColor())
 
                 HStack {
                     Text("极度低落")

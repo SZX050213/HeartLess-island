@@ -72,7 +72,7 @@ class PersistenceController {
 
     func fetchEntries(from startDate: Date, to endDate: Date) -> [MoodEntry] {
         let request: NSFetchRequest<MoodEntry> = MoodEntry.fetchRequest()
-        request.predicate = NSPredicate(format: "createdAt >= %@ AND createdAt <= %@", startDate as NSDate, endDate as NSDate)
+        request.predicate = NSPredicate(format: "createdAt >= %@ AND createdAt < %@", startDate as NSDate, endDate as NSDate)
         request.sortDescriptors = [NSSortDescriptor(keyPath: \MoodEntry.createdAt, ascending: false)]
         do {
             return try container.viewContext.fetch(request)

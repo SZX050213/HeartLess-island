@@ -8,9 +8,11 @@ struct EmergencyView: View {
     @State private var breathingSeconds = 0
     @State private var breathingTimer: Timer?
 
-    private let resources: [ComfortResult] = {
-        ComfortEngine.shared.getEmergencyResources(context: PersistenceController.shared)
-    }()
+    @State private var resources: [ComfortResult] = []
+
+    private func loadResources() {
+        resources = ComfortEngine.shared.getEmergencyResources(context: PersistenceController.shared)
+    }
 
     var body: some View {
         NavigationView {
@@ -46,6 +48,7 @@ struct EmergencyView: View {
                 }
             }
         }
+        .onAppear { loadResources() }
         .onDisappear { stopBreathing() }
     }
 
