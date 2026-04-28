@@ -1,0 +1,67 @@
+# Xcode - Build artifacts
+*.xcworkspace/xcuserdata
+*.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+*.xcuserdata
+DerivedData/
+build/
+*.mode1v3
+*.mode2v3
+*.pbxuser
+!default.pbxuser
+*.perspectivev3
+!default.perspectivev3
+*.moved-aside
+*.xccheckout
+
+# Xcode - Archives
+*.xcarchive
+
+# Xcode - Playgrounds
+playground.xcworkspace
+timeline.xctimeline
+
+# Xcode - Swift Package Manager
+.swiftpm/
+Package.resolved
+
+# Xcode - Generated files
+*.generated.swift
+
+# CocoaPods
+Pods/
+
+# Carthage
+Carthage/Build/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# Code Injection
+iOSInjectionProject/
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.swp
+*~.nib
+
+# Xcode - Code Coverage
+*.xcresult
+
+# App Store Connect
+*.pkg
+
+# Other
+*.bak
+*.orig
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
