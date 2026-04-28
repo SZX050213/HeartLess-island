@@ -77,7 +77,7 @@ class PersistenceController {
         do {
             return try container.viewContext.fetch(request)
         } catch {
-            print("Fetch failed: \(error)")
+            NSLog("[Heartless] Fetch failed: \(error.localizedDescription)")
             return []
         }
     }
@@ -88,7 +88,7 @@ class PersistenceController {
         do {
             return try container.viewContext.fetch(request)
         } catch {
-            print("Fetch failed: \(error)")
+            NSLog("[Heartless] Fetch failed: \(error.localizedDescription)")
             return []
         }
     }
@@ -118,7 +118,7 @@ class PersistenceController {
                 save()
             }
         } catch {
-            print("Update feedback failed: \(error)")
+            NSLog("[Heartless] Update feedback failed: \(error.localizedDescription)")
         }
     }
 

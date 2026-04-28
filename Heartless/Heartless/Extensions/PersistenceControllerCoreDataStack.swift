@@ -13,6 +13,7 @@ extension PersistenceController: CoreDataStack {
                 return isIntensity(intensity, inRange: range)
             }
         } catch {
+            NSLog("[Heartless] Fetch templates failed: \(error.localizedDescription)")
             return []
         }
     }
@@ -23,6 +24,7 @@ extension PersistenceController: CoreDataStack {
         do {
             return try container.viewContext.fetch(request)
         } catch {
+            NSLog("[Heartless] Fetch emergency resources failed: \(error.localizedDescription)")
             return []
         }
     }
