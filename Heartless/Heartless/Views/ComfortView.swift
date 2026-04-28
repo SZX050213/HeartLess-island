@@ -23,23 +23,32 @@ struct ComfortView: View {
                 backgroundGradient.ignoresSafeArea()
 
                 VStack(spacing: 0) {
-                    // Header
                     headerView
 
-                    // Content area
-                    TabView(selection: $selectedTab) {
-                        ForEach(Array(comfortResults.enumerated()), id: \.element.id) { index, result in
-                            comfortPage(for: result, index: index)
-                                .tag(index)
+                    if comfortResults.isEmpty {
+                        Spacer()
+                        VStack(spacing: 12) {
+                            Image(systemName: "leaf.fill")
+                                .font(.system(size: 36))
+                                .foregroundColor(Color(hex: "7B6CD5"))
+                            Text("安抚内容加载中...")
+                                .font(.system(size: 16))
+                                .foregroundColor(Color(hex: "555577"))
                         }
+                        Spacer()
+                    } else {
+                        TabView(selection: $selectedTab) {
+                            ForEach(Array(comfortResults.enumerated()), id: \.element.id) { index, result in
+                                comfortPage(for: result, index: index)
+                                    .tag(index)
+                            }
+                        }
+                        .tabViewStyle(.page(indexDisplayMode: .never))
+                        .onChange(of: selectedTab) { _ in stopBreathing() }
+
+                        pageIndicator
                     }
-                    .tabViewStyle(.page(indexDisplayMode: .never))
-                    .onChange(of: selectedTab) { _ in stopBreathing() }
 
-                    // Page indicator
-                    pageIndicator
-
-                    // Feedback buttons
                     feedbackSection
                 }
             }
