@@ -19,6 +19,10 @@
 		A1000000000000000000000A /* EmotionAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000A /* EmotionAnalyzer.swift */; };
 		A1000000000000000000000B /* ColorHex.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000B /* ColorHex.swift */; };
 		A1000000000000000000000C /* PersistenceControllerCoreDataStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000C /* PersistenceControllerCoreDataStack.swift */; };
+		A1000000000000000000000D /* EmotionEngineTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000D /* EmotionEngineTypes.swift */; };
+		A1000000000000000000000E /* PatternDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000E /* PatternDetector.swift */; };
+		A1000000000000000000000F /* RiskAssessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000F /* RiskAssessor.swift */; };
+		A10000000000000000000010 /* ResponseGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000010 /* ResponseGenerator.swift */; };
 		A2000000000000000000000D /* Heartless.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = F2000000000000000000000D /* Heartless.xcdatamodeld */; };
 		A30000000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F30000000000000000000001 /* Assets.xcassets */; };
 		A30000000000000000000002 /* Preview Content in Resources */ = {isa = PBXBuildFile; fileRef = F30000000000000000000002 /* Preview Content */; };
@@ -37,15 +41,29 @@
 		F1000000000000000000000A /* EmotionAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift.swift; path = EmotionAnalyzer.swift; sourceTree = "<group>"; };
 		F1000000000000000000000B /* ColorHex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift.swift; path = ColorHex.swift; sourceTree = "<group>"; };
 		F1000000000000000000000C /* PersistenceControllerCoreDataStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift.swift; path = PersistenceControllerCoreDataStack.swift; sourceTree = "<group>"; };
+		F1000000000000000000000D /* EmotionEngineTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift.swift; path = EmotionEngineTypes.swift; sourceTree = "<group>"; };
+		F1000000000000000000000E /* PatternDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift.swift; path = PatternDetector.swift; sourceTree = "<group>"; };
+		F1000000000000000000000F /* RiskAssessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift.swift; path = RiskAssessor.swift; sourceTree = "<group>"; };
+		F10000000000000000000010 /* ResponseGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift.swift; path = ResponseGenerator.swift; sourceTree = "<group>"; };
 		F2000000000000000000000D /* Heartless.xcdatamodeld */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodeld; path = Heartless.xcdatamodeld; sourceTree = "<group>"; };
 		F30000000000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F30000000000000000000002 /* Preview Content */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "Preview Content"; sourceTree = "<group>"; };
 		F40000000000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		F50000000000000000000001 /* Heartless.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Heartless.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F50000000000000000000001 /* Heartless.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Heartless.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFrameworksBuildPhase section */
+		B10000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXGroup section */
-		G10000000000000000000001 /* = */ = {
+		G10000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
 				G20000000000000000000001 /* Heartless */,
@@ -66,6 +84,14 @@
 			path = Heartless;
 			sourceTree = "<group>";
 		};
+		G30000000000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F50000000000000000000001 /* Heartless.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		G40000000000000000000001 /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
@@ -81,6 +107,10 @@
 				F10000000000000000000008 /* PersistenceController.swift */,
 				F10000000000000000000009 /* ComfortEngine.swift */,
 				F1000000000000000000000A /* EmotionAnalyzer.swift */,
+				F1000000000000000000000D /* EmotionEngineTypes.swift */,
+				F1000000000000000000000E /* PatternDetector.swift */,
+				F1000000000000000000000F /* RiskAssessor.swift */,
+				F10000000000000000000010 /* ResponseGenerator.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -106,14 +136,6 @@
 				F30000000000000000000002 /* Preview Content */,
 			);
 			path = Resources;
-			sourceTree = "<group>";
-		};
-		G30000000000000000000001 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				F50000000000000000000001 /* Heartless.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -199,21 +221,15 @@
 				A1000000000000000000000A /* EmotionAnalyzer.swift in Sources */,
 				A1000000000000000000000B /* ColorHex.swift in Sources */,
 				A1000000000000000000000C /* PersistenceControllerCoreDataStack.swift in Sources */,
+				A1000000000000000000000D /* EmotionEngineTypes.swift in Sources */,
+				A1000000000000000000000E /* PatternDetector.swift in Sources */,
+				A1000000000000000000000F /* RiskAssessor.swift in Sources */,
+				A10000000000000000000010 /* ResponseGenerator.swift in Sources */,
 				A2000000000000000000000D /* Heartless.xcdatamodeld in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXFrameworksBuildPhase section */
-		B10000000000000000000002 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXFrameworksBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
 		X10000000000000000000001 /* Debug */ = {
@@ -224,11 +240,12 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Heartless/Info.plist";
+				INFOPLIST_FILE = Heartless/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -236,9 +253,12 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.heartless.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -250,11 +270,12 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Heartless/Info.plist";
+				INFOPLIST_FILE = Heartless/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -262,9 +283,12 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.heartless.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
